@@ -6,11 +6,11 @@ export const useCollection = (colName) => {
   const [data, setData] = useState();
   useEffect(() => {
     const unsubscribe = onSnapshot(collection(db, colName), (snapshot) => {
-      console.log(
-        snapshot.docs.forEach((user) => {
-          console.log({ id: user.id, ...user.data });
-        })
-      );
+      let data = [];
+      snapshot.docs.forEach((user) => {
+        data.push({ id: user.id, ...user.data() });
+      });
+      setData(data);
     });
 
     return () => unsubscribe();
